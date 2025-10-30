@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Spending </title>
+  <link rel="stylesheet" href="style.css" >
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-100 text-[#073B4C]">
+  <nav class="custom-navbar">
+    <div class="nav-container">
+      <h2 class="nav-logo">Market Survey</h2>
+      <ul class="nav-links">
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="Members.html">Member</a></li>
+        <li><a href="Profiles.html">Profiles</a></li>
+      </ul>
+    </div>
+  </nav>
+  
+  <header class="py-12 bg-[#118AB2] text-white shadow-lg">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-bold text-center">An Analysis of Daily Spending Patterns and Consumer Buying Behavior</h1>
+      <p class="text-lg md:text-xl text-center mt-4 max-w-3xl mx-auto text-slate-100">A data-driven exploration of how consumers spend and make purchase decisions in their daily lives.</p>
+    </div>
+  </header>
+
+  <main class="container mx-auto p-4 md:p-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <div class="md:col-span-1 bg-white rounded-lg shadow-lg p-6 flex flex-col justify-center items-center">
+        <h2 class="text-2xl font-semibold text-[#118AB2] mb-4">Goal: INFORM</h2>
+        <p class="text-6xl font-bold text-[#FF6B6B]">90%</p>
+        <p class="text-xl mt-2 text-center">of information transmitted to the brain is visual.</p>
+        <p class="mt-4 text-center text-slate-700">Use a 'Single Big Number' to convey one critical data point instantly. It's high-impact and immediately grabs attention, setting the stage for your narrative.</p>
+      </div>
+
+      <div class="md:col-span-1 bg-white rounded-lg shadow-lg p-6">
+        <h3 class="text-xl font-semibold text-[#118AB2] mb-4 text-center">Inform: Show a Simple Proportion</h3>
+        <p class="mb-4 text-center text-slate-700">Donut charts are perfect for showing a simple part-to-whole relationship, like how a single metric is composed or how audiences are segmented.</p>
+        <div class="chart-container">
+          <canvas id="donutChart"></canvas>
+        </div>
+      </div>
+
+      <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6">
+        <h2 class="text-2xl font-semibold text-[#118AB2] mb-2 text-center">Goal: COMPARE</h2>
+        <p class="mb-4 text-center max-w-3xl mx-auto text-slate-700">When you need to compare values across multiple distinct categories, a bar chart is the clearest and most effective solution. It allows for easy ranking and comparison at a glance.</p>
+        <div class="chart-container" style="max-width: 800px; height: 400px; max-height: 500px;">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+
+      <div class="md:col-span-1 bg-white rounded-lg shadow-lg p-6">
+        <h2 class="text-2xl font-semibold text-[#118AB2] mb-2 text-center">Goal: SHOW CHANGE</h2>
+        <p class="mb-4 text-center text-slate-700">Line charts are the industry standard for showing trends over a continuous period, like time. They make it easy to spot growth, decline, and volatility.</p>
+        <div class="chart-container">
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+
+      <div class="md:col-span-1 bg-white rounded-lg shadow-lg p-6 flex flex-col">
+        <h2 class="text-2xl font-semibold text-[#118AB2] mb-4 text-center">Goal: ORGANIZE</h2>
+        <p class="mb-6 text-center text-slate-700">Organizing information, such as a process or hierarchy, is crucial. This can be achieved with pure HTML and CSS, avoiding SVG or Mermaid JS.</p>
+        <div class="flex-grow flex flex-col items-center justify-center space-y-2">
+          <div class="w-full max-w-xs bg-slate-100 p-3 rounded-lg shadow text-center border-l-4 border-[#FFD166]">
+            <span class="font-semibold">1. Analyze Material</span>
+            <p class="text-sm text-slate-600">Identify key data, themes, and core message.</p>
+          </div>
+          <div class="text-3xl text-[#118AB2] transform rotate-90 font-light">→</div>
+          <div class="w-full max-w-xs bg-slate-100 p-3 rounded-lg shadow text-center border-l-4 border-[#FFD166]">
+            <span class="font-semibold">2. Plan Narrative</span>
+            <p class="text-sm text-slate-600">Define sections and a logical story flow.</p>
+          </div>
+          <div class="text-3xl text-[#118AB2] transform rotate-90 font-light">→</div>
+          <div class="w-full max-w-xs bg-slate-100 p-3 rounded-lg shadow text-center border-l-4 border-[#FFD166]">
+            <span class="font-semibold">3. Select Visuals</span>
+            <p class="text-sm text-slate-600">Choose the right chart for each data goal.</p>
+          </div>
+          <div class="text-3xl text-[#118AB2] transform rotate-90 font-light">→</div>
+          <div class="w-full max-w-xs bg-slate-100 p-3 rounded-lg shadow text-center border-l-4 border-[#06D6A0]">
+            <span class="font-semibold">4. Implement & Populate</span>
+            <p class="text-sm text-slate-600">Build with HTML, Tailwind, and Chart.js.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6">
+        <h2 class="text-2xl font-semibold text-[#118AB2] mb-2 text-center">Goal: REVEAL RELATIONSHIPS</h2>
+        <p class="mb-4 text-center max-w-3xl mx-auto text-slate-700">Scatter plots are essential for revealing correlations between two different variables. They help answer questions like "Does A affect B?" by showing patterns, clusters, and outliers in the data.</p>
+        <div class="chart-container" style="max-width: 800px;">
+          <canvas id="scatterChart"></canvas>
+        </div>
+      </div>
+
+      <div class="md:col-span-2 bg-[#073B4C] text-white rounded-lg shadow-lg p-8">
+        <h2 class="text-2xl font-semibold text-white mb-6 text-center">Technical & Styling Foundations</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-xl font-semibold text-[#06D6A0] mb-3">Core Technologies</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-200">
+              <li><span class="font-semibold">Single HTML File:</span> All-in-one bundle for simplicity.</li>
+              <li><span class="font-semibold">Tailwind CSS:</span> For rapid, responsive, utility-first UI.</li>
+              <li><span class="font-semibold">Chart.js (Canvas):</span> For all primary charts. No SVG rendering.</li>
+              <li><span class="font-semibold">HTML/CSS Diagrams:</span> For flowcharts. No Mermaid JS.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold text-[#FFD166] mb-3">Design Principles</h3>
+            <ul class="list-disc list-inside space-y-2 text-slate-200">
+              <li><span class="font-semibold">Material Design:</span> Clean cards, shadows, and clear hierarchy.</li>
+              <li><span class="font-semibold">Vibrant Color:</span> Using the 'Energetic & Playful' palette.</li>
+              <li><span class="font-semibold">Responsive Layout:</span> Mobile-first grid structure ensures usability.</li>
+              <li><span class="font-semibold">Context is King:</span> Every visualization is explained to tell a story.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="text-center p-8 text-slate-500 text-sm">
+    <p>Built with Chart.js, Tailwind CSS, and zero SVGs.</p>
+  </footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const colors = {
+        red: '#FF6B6B',
+        yellow: '#FFD166',
+        green: '#06D6A0',
+        blue: '#118AB2',
+        dark: '#073B4C'
+      };
+
+      function wrapLabel(label) {
+        const maxLen = 16;
+        if (typeof label !== 'string' || label.length <= maxLen) {
+          return label;
+        }
+        const words = label.split(' ');
+        const lines = [];
+        let currentLine = '';
+        for (const word of words) {
+          if ((currentLine + ' ' + word).trim().length > maxLen && currentLine.length > 0) {
+            lines.push(currentLine.trim());
+            currentLine = word;
+          } else {
+            currentLine = (currentLine + ' ' + word).trim();
+          }
+        }
+        if (currentLine) {
+          lines.push(currentLine.trim());
+        }
+        return lines;
+      }
+
+      const tooltipTitleCallback = {
+        plugins: {
+          tooltip: {
+            callbacks: {
+              title: function(tooltipItems) {
+                if (!tooltipItems || tooltipItems.length === 0) return '';
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                  return label.join(' ');
+                } else {
+                  return label;
+                }
+              }
+            }
+          },
+          legend: {
+            labels: {
+              color: colors.dark
+            }
+          }
+        }
+      };
+
+      const baseOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        ...tooltipTitleCallback
+      };
+      
+      const axisOptions = {
+        ...baseOptions,
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { color: colors.dark },
+            grid: { color: '#e5e7eb' }
+          },
+          x: {
+            ticks: { color: colors.dark },
+            grid: { color: '#e5e7eb' }
+          }
+        }
+      };
+
+      const donutCtx = document.getElementById('donutChart')?.getContext('2d');
+      if (donutCtx) {
+        new Chart(donutCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Visual Engagement', 'Text-Only Engagement'],
+            datasets: [{
+              data: [80, 20],
+              backgroundColor: [colors.green, colors.yellow],
+              borderColor: '#ffffff',
+              borderWidth: 2
+            }]
+          },
+          options: baseOptions
+        });
+      }
+
+      const barCtx = document.getElementById('barChart')?.getContext('2d');
+      if (barCtx) {
+        const barLabels = ['Bar Charts', 'Pie Charts', 'Line Charts', 'Data Tables', 'Long Text Reports'].map(wrapLabel);
+        new Chart(barCtx, {
+          type: 'bar',
+          data: {
+            labels: barLabels,
+            datasets: [{
+              label: 'User Preference %',
+              data: [75, 55, 60, 30, 10],
+              backgroundColor: colors.blue,
+              borderRadius: 4
+            }]
+          },
+          options: axisOptions
+        });
+      }
+
+      const lineCtx = document.getElementById('lineChart')?.getContext('2d');
+      if (lineCtx) {
+        new Chart(lineCtx, {
+          type: 'line',
+          data: {
+            labels: ['Q1', 'Q2', 'Q3', 'Q4', 'Q1 (Proj.)'],
+            datasets: [{
+              label: 'User Engagement Score',
+              data: [1200, 1900, 1700, 2400, 2800],
+              borderColor: colors.red,
+              backgroundColor: 'rgba(255, 107, 107, 0.1)',
+              fill: true,
+              tension: 0.1,
+              pointBackgroundColor: colors.red
+            }]
+          },
+          options: axisOptions
+        });
+      }
+      
+      const scatterCtx = document.getElementById('scatterChart')?.getContext('2d');
+      if (scatterCtx) {
+        new Chart(scatterCtx, {
+          type: 'scatter',
+          data: {
+            labels: [], 
+            datasets: [{
+              label: 'Complexity vs. Comprehension',
+              data: [
+                {x: 1, y: 95}, {x: 2, y: 90}, {x: 3, y: 88}, {x: 4, y: 75}, 
+                {x: 5, y: 70}, {x: 6, y: 60}, {x: 7, y: 50}, {x: 8, y: 45}, 
+                {x: 9, y: 30}, {x: 10, y: 20}
+              ],
+              backgroundColor: colors.green,
+              pointRadius: 6,
+              pointHoverRadius: 8
+            }]
+          },
+          options: {
+            ...axisOptions,
+            scales: {
+              x: {
+                title: { display: true, text: 'Chart Complexity (1-10)', color: colors.dark },
+                ticks: { color: colors.dark },
+                grid: { color: '#e5e7eb' }
+              },
+              y: {
+                title: { display: true, text: 'User Comprehension (%)', color: colors.dark },
+                ticks: { color: colors.dark },
+                grid: { color: '#e5e7eb' }
+              }
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

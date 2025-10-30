@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Group Members — Market Survey Project</title>
+
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#06b6d4;
+      --white:#f8fafc;
+      font-family: Inter, sans-serif;
+    }
+
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);
+      color:var(--white);
+    }
+
+    .container{max-width:1200px;margin:0 auto;padding:40px 24px}
+    h1{text-align:center;font-size:28px;margin-bottom:10px}
+    p.lead{text-align:center;color:var(--muted);margin-bottom:40px}
+
+    /* --- 4x4 GRID LAYOUT --- */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+      transition: transform .2s;
+    }
+
+    .card:hover { transform: translateY(-6px) }
+
+    .name { font-size:16px;font-weight:600;margin:6px 0 }
+    .access {
+      color:var(--accent);
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:10px;
+      border-bottom:2px solid var(--accent);
+      display:inline-block;
+      padding-bottom:4px;
+    }
+    .contribution { font-size:13px;color:#e2e8f0;line-height:1.4 }
+
+    /* --- NAVBAR --- */
+    .custom-navbar {
+      background-color: #073B4C;
+      color: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #FFD166;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #FFFFFF;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #06D6A0;
+    }
+
+    @media (max-width: 640px) {
+      .nav-container { flex-direction: column; align-items: flex-start; }
+      .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+        margin-top: 0.5rem;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* --- FLOATING PROFILE IMAGES --- */
+    .card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 16px auto;
+      position: relative;
+      /* Removed blue border around images */
+      border: none;
+      background: linear-gradient(135deg, #06b6d4, #9333ea, #f59e0b, #ef4444);
+      background-size: 300% 300%;
+      background-clip: padding-box;
+      box-shadow: 0 0 20px rgba(6,182,212,0.4);
+      animation: gradientShift 6s ease infinite, floaty 5s ease-in-out infinite;
+      transition: all 0.4s ease;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .card img:hover {
+      transform: scale(1.15) rotate(3deg);
+      box-shadow: 0 0 25px 8px rgba(6,182,212,0.6),
+                  0 0 35px 10px rgba(147,51,234,0.5),
+                  0 0 45px 12px rgba(245,158,11,0.4);
+      filter: brightness(1.1);
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="custom-navbar">
+    <div class="nav-container">
+      <h2 class="nav-logo">Market Survey</h2>
+      <ul class="nav-links">
+        <li><a href="Home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="Members.html">Members</a></li>
+        <li><a href="Profiles.html">Profiles</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>The Anatomy of an Effective Infographic</h1>
+      <p class="lead">
+        An Analysis of Daily Spending Patterns and Consumer Buying Behavior — Group members and contributions
+      </p>
+    </header>
+
+    <!-- GRID SECTION -->
+    <section class="members-grid" aria-label="Group members">
+      <article class="card">
+        <img src="two.jpg" alt="Abiko Resty"> 
+        <div class="name">Abiko Resty</div>
+        <div class="access">M25B13/044 — Team Leader</div>
+        <div class="contribution">Carried out fieldwork and compiled the final report.</div>
+      </article>
+
+      <article class="card">
+        <img src="seven.jpg" alt="Nankwanga Fridah">
+        <div class="name">Nankwanga Fridah</div>
+        <div class="access">M25B13/033</div>
+        <div class="contribution">Handled data collection and coordinated interviews.</div>
+      </article>
+
+      <article class="card">
+        <img src="sky.jpg" alt="Mawuba Blair">  
+        <div class="name">Mawuba Blair</div>
+        <div class="access">M25B13/010</div>
+        <div class="contribution">Responsible for data entry and Excel analysis.</div>
+      </article>
+
+      <article class="card">
+        <img src="one.jpg" alt="Napasiri Juliet">
+        <div class="name">Napasiri Juliet</div>
+        <div class="access">M25B13/053</div>
+        <div class="contribution">Drafted the methodology section and summarized key findings.</div>
+      </article>
+
+      <article class="card">
+        <img src="six.jpg" alt="Beniter Tumusiime">
+        <div class="name">Beniter Tumusiime</div>
+        <div class="access">M25B13/058</div>
+        <div class="contribution">Formulated the questionnaire and fieldwork questions.</div>
+      </article>
+
+      <article class="card">
+        <img src="four.jpg" alt="Terma Aryouma">  
+        <div class="name">Terma Aryouma</div>
+        <div class="access">M25B13/061</div>
+        <div class="contribution">Prepared the PowerPoint presentation and assisted during fieldwork.</div>
+      </article>
+
+      <article class="card">
+        <img src="three.jpg" alt="Athieno Esther"> 
+        <div class="name">Athieno Esther</div>
+        <div class="access">M25B13/003</div>
+        <div class="contribution">Conducted fieldwork and printed the project materials.</div>
+      </article>
+
+      <article class="card">
+        <img src="five.jpg" alt="Nalule Esther">
+        <div class="name">Nalule Esther</div>
+        <div class="access">M25B13/021</div>
+        <div class="contribution">Combined findings and designed the graphs.</div>
+      </article>
+    </section>
+
+    <footer style="margin-top:22px;color:var(--muted);font-size:13px;text-align:center;">
+      Generated for: Market Survey — Daily Spending and Buying Behavior
+    </footer>
+  </div>
+</body>
+</html>
